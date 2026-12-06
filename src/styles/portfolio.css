@@ -117,3 +117,5 @@
 
 .moon-symbol{display:block;width:1em;height:1em}.wordmark-mark .moon-symbol{width:25px;height:25px}.hero-moon{display:flex;align-items:center;color:var(--accent);font-size:.6em;line-height:1}
 @media(max-width:600px){.wordmark-mark .moon-symbol{width:21px;height:21px}}
+
+.hero-overline{margin-bottom:24px}
