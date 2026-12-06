@@ -1,0 +1,82 @@
+---
+import photos from '../data/photos.json';
+import places from '../data/places.json';
+import Photo from './Photo.astro';
+const {standalone=false}=Astro.props;
+const Heading=standalone?'h1':'h2';
+const mapped=photos.filter(photo=>places.some(place=>place.city===photo.city));
+---
+<section class="photo-map-section" id="places" data-photo-map>
+  <div class="section-heading"><Heading>Where the music takes me<span class="red-period">.</span></Heading><p>{mapped.length} photographs / {places.length} cities</p></div>
+  <p class="map-intro">Pick a city. See the photographs.</p>
+  <div class="map-layout">
+    <div class="map-canvas" data-map-canvas role="region" aria-label="Interactive map of photography locations"></div>
+    <div class="map-locations" aria-label="Browse photographs by city">
+      {places.map((place,index)=> <button type="button" data-place={place.city} aria-pressed={index===0}><span>{place.city}<small>{place.country}</small></span><span class="place-count">{mapped.filter(photo=>photo.city===place.city).length} {mapped.filter(photo=>photo.city===place.city).length===1?'photo':'photos'}</span></button>)}
+      <p class="map-precision">Locations are marked by city.</p>
+    </div>
+  </div>
+  <p class="map-load-note" data-map-error hidden>Map tiles could not load. You can still browse every city using the buttons.</p>
+  <div class="map-result-heading"><h3 data-map-title>Paris</h3><p data-map-status aria-live="polite">17 photographs</p></div>
+  <div class="map-results" data-photo-scope>
+    {places.map((place,index)=><div class="map-city-photos" data-city-panel={place.city} hidden={index!==0}>{mapped.filter(photo=>photo.city===place.city).map(photo=><Photo photo={photo}/>)}</div>)}
+  </div>
+</section>
+<script>
+  import places from '../data/places.json';
+  import 'leaflet/dist/leaflet.css';
+  for (const section of document.querySelectorAll<HTMLElement>('[data-photo-map]')) {
+    const canvas=section.querySelector<HTMLElement>('[data-map-canvas]')!;
+    const buttons=Array.from(section.querySelectorAll<HTMLButtonElement>('[data-place]'));
+    const panels=Array.from(section.querySelectorAll<HTMLElement>('[data-city-panel]'));
+    let active='Paris';
+    let focusPlace:((city:string)=>void)|undefined;
+    function selectCity(city:string,focus=true) {
+      active=city;
+      buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.place===city)));
+      panels.forEach(panel=>panel.hidden=panel.dataset.cityPanel!==city);
+      section.querySelector<HTMLElement>('[data-map-title]')!.textContent=city;
+      const count=panels.find(panel=>panel.dataset.cityPanel===city)!.querySelectorAll('.photo').length;
+      section.querySelector<HTMLElement>('[data-map-status]')!.textContent=`${count} photograph${count===1?'':'s'}`;
+      if(focus)focusPlace?.(city);
+    }
+    buttons.forEach(button=>button.addEventListener('click',()=>selectCity(button.dataset.place!)));
+    const observer=new IntersectionObserver(async entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      observer.disconnect();
+      try {
+        const {default:L}=await import('leaflet');
+        const map=L.map(canvas,{scrollWheelZoom:false,zoomControl:true}).setView([47.0,2.5],4);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+          attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          maxZoom:18,
+        }).on('tileerror',()=>{section.querySelector<HTMLElement>('[data-map-error]')!.hidden=false;}).addTo(map);
+        const markers=new Map<string,ReturnType<typeof L.marker>>();
+        function updateMarkers(){
+          for(const [city,marker] of markers){
+            const el=marker.getElement();
+            el?.classList.toggle('is-active',city===active);
+            el?.setAttribute('aria-pressed',String(city===active));
+          }
+        }
+        for(const place of places){
+          const icon=L.divIcon({className:'photo-map-pin',html:'<span></span>',iconSize:[28,28],iconAnchor:[14,14]});
+          const marker=L.marker([place.lat,place.lng],{icon,title:`View ${place.city} photographs`,alt:`View ${place.city} photographs`,keyboard:true})
+            .addTo(map).bindTooltip(place.city,{direction:'top',offset:[0,-12]});
+          marker.on('click',()=>{selectCity(place.city,false);updateMarkers();});
+          markers.set(place.city,marker);
+        }
+        focusPlace=city=>{
+          const place=places.find(place=>place.city===city)!;
+          map.setView([place.lat,place.lng],city==='Paris'||city==='Montreuil'?11:6,{animate:!matchMedia('(prefers-reduced-motion: reduce)').matches});
+          markers.get(city)?.openTooltip();updateMarkers();
+        };
+        updateMarkers();
+        new ResizeObserver(()=>map.invalidateSize({pan:false})).observe(canvas);
+      }catch{
+        section.querySelector<HTMLElement>('[data-map-error]')!.hidden=false;
+      }
+    },{rootMargin:'250px'});
+    observer.observe(canvas);
+  }
+</script>

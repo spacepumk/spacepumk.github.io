@@ -1,6 +1,6 @@
 # Dilay Düzler / spacepumk
 
-An Astro music photography portfolio. The homepage mixes photographs across shows; the complete selection is at `/gallery/`. The old show posts remain at `/blog/` and existing post URLs still work. The former `/map/` route redirects to the photo index.
+An Astro music photography portfolio. The homepage mixes photographs across shows; the complete selection is at `/gallery/`. The old show posts remain at `/blog/` and existing post URLs still work. The interactive photo map is at `/map/` and on the homepage. City buttons and map markers open the matching photographs.
 
 ## Develop and publish
 
@@ -9,8 +9,10 @@ Use Node 22, then `npm ci` and `npm run dev`. Run `npm run build` for the static
 ## Change photographs and captions
 
 - `src/data/photos.json`: artist, city, description, original filename and dimensions. Seven 5SOS images have an empty city because the supplied PDF does not identify their location; fill those in when known. No locations were guessed.
+- `src/data/places.json`: editable city coordinates for the map. Assign a photo’s `city` in `photos.json` to the exact city name here to connect it. Seven unlocated photos remain in the main gallery and are not mapped.
+- `src/scripts/gallery-layout.ts`: equal-height gallery rows; default desktop photographs never exceed 320 px high and retain their original framing.
 - `src/components/PhotoGallery.astro`: the `edit` array controls the homepage selection and order. All 38 unique photographs from the supplied portfolio folder are in the full index. The nested folder only contains duplicate filenames and was not imported again.
-- `src/pages/index.astro`: the opening image and homepage text.
+- `src/pages/index.astro`: the three opening portrait photographs and homepage text.
 - `src/pages/about.astro`: the About page text.
 - `src/layouts/Portfolio.astro`: navigation, email, social links, footer and metadata.
 - `public/photos/about.webp`: replace this file to change the portrait. The existing portrait has been retained.
@@ -21,6 +23,8 @@ Photographs use 600, 1200 and 2400 px WebP exports. To regenerate from your orig
 Artist and city captions were matched against the supplied portfolio PDF. The Instagram handle follows the PDF: `@spacepumk.io`.
 
 ## Old version and recovery
+
+The branch `archive/first-redesign-2026-12-06` preserves the first redesign before the gallery/map revision.
 
 The repository branch `archive/pre-redesign-2026-12-06` preserves the previous published source at `b239ac78b8f027224844394fd755643c5322a129`. The original local folder was left untouched. A separate `portfolio-original-2026-12-06.tar.gz` backup preserves its source, public assets and existing build, including local differences from the published version. Dependencies and Git internals are omitted from that portable backup; `npm ci` restores dependencies.
 

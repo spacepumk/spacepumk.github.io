@@ -18,7 +18,7 @@
   }
   document.querySelectorAll<HTMLAnchorElement>('[data-photo]').forEach(link=>link.addEventListener('click',event=>{
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-    event.preventDefault();items=Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-photo]')).filter(el=>el.getClientRects().length>0);
+    event.preventDefault();items=Array.from((link.closest('[data-photo-scope]')||document).querySelectorAll<HTMLAnchorElement>('[data-photo]')).filter(el=>el.getClientRects().length>0);
     show(items.indexOf(link));dialog.showModal();document.body.classList.add('viewer-is-open');
   }));
   dialog.querySelector('[data-close]')?.addEventListener('click',()=>dialog.close());

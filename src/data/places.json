@@ -1,0 +1,6 @@
+[
+  { "city": "Paris", "country": "France", "lat": 48.8566, "lng": 2.3522 },
+  { "city": "Montreuil", "country": "France", "lat": 48.8638, "lng": 2.4485 },
+  { "city": "Amsterdam", "country": "Netherlands", "lat": 52.3676, "lng": 4.9041 },
+  { "city": "Madrid", "country": "Spain", "lat": 40.4168, "lng": -3.7038 }
+]

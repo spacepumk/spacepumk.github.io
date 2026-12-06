@@ -13,7 +13,7 @@ const canonical=new URL(Astro.url.pathname,Astro.site);
   <link rel="canonical" href={canonical}/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <meta name="theme-color" content="#111111"/>
   <meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
-  <meta property="og:image" content={new URL('/photos/5sos-12-2400.webp',Astro.site)}/><meta property="og:image:alt" content="A singer reaching toward a sea of fans in red light. Photograph by Dilay Düzler."/>
+  <meta property="og:image" content={new URL('/photos/5sos-9-2400.webp',Astro.site)}/><meta property="og:image:alt" content="Live music photography by Dilay Düzler."/>
   <meta name="twitter:card" content="summary_large_image"/>
   <link rel="preload" href="/fonts/barlow-condensed-bold.ttf" as="font" type="font/ttf" crossorigin/>
 </head>
@@ -23,6 +23,7 @@ const canonical=new URL(Astro.url.pathname,Astro.site);
     <a class="wordmark" href="/" aria-label="Spacepumk, home">spacepumk<span class="wordmark-mark" aria-hidden="true">✳</span></a>
     <nav aria-label="Main navigation">
       <a href="/#work" aria-current={Astro.url.pathname==='/gallery/'?'page':undefined}>Photographs</a>
+      <a href="/map/" aria-current={Astro.url.pathname==='/map/'?'page':undefined}>Map</a>
       <a href="/about/" aria-current={Astro.url.pathname==='/about/'?'page':undefined}>About</a>
       <a href="mailto:dilayduzler@gmail.com">Get in touch</a>
     </nav>
