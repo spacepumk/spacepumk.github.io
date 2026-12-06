@@ -1,0 +1,33 @@
+---
+import photos from '../data/photos.json';
+import Photo from './Photo.astro';
+const {all=false}=Astro.props;
+const Heading=all?'h1':'h2';
+const edit=['hence_paris_4','chin3-2','gros-3','5sos-14','5sos-10','chin3-4','5sos-20','hence_paris_2','5sos-13','chin1-1','9aout-13','5sos-9','chin3-5','gros-2','chin2-1','mcr3'];
+const ordered=[...edit.map(id=>photos.find(p=>p.id===id)!),...photos.filter(p=>!edit.includes(p.id))];
+---
+<section class="work-section" id="work" data-gallery data-selection={all?'all':'selected'} data-view={all?'index':'edit'}>
+  <div class="section-heading"><Heading>{all?'Photographs':'Selected work'}<span class="red-period">.</span></Heading><p>Live music, up close.</p></div>
+  <div class="gallery-toolbar">
+    <div class="selection-controls" aria-label="Photo selection"><button type="button" data-select="selected" aria-pressed={!all}>The edit <span>{edit.length}</span></button><button type="button" data-select="all" aria-pressed={all}>All photographs <span>{photos.length}</span></button></div>
+    <button type="button" class="view-toggle" data-toggle-view aria-pressed={all}><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M0 0h5v5H0zM9 0h5v5H9zM0 9h5v5H0zM9 9h5v5H9z"/></svg> Index view</button>
+  </div>
+  <p class="sr-only" data-gallery-status aria-live="polite">Showing {all?photos.length:edit.length} photographs</p>
+  <div class="photo-grid">{ordered.map(p=><Photo photo={p} selected={edit.includes(p.id)}/>)}</div>
+  {!all && <div class="gallery-end"><p>A few more from the front.</p><a class="outline-link" href="/gallery/">View all {photos.length} photographs</a></div>}
+</section>
+<script>
+  for(const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const status=gallery.querySelector<HTMLElement>('[data-gallery-status]')!;
+    gallery.querySelectorAll<HTMLButtonElement>('[data-select]').forEach(button=>button.addEventListener('click',()=>{
+      gallery.dataset.selection=button.dataset.select;
+      gallery.querySelectorAll('[data-select]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      const count=gallery.querySelectorAll(gallery.dataset.selection==='all'?'.photo':'.photo[data-selected="true"]').length;
+      status.textContent=`Showing ${count} photographs`;
+    }));
+    gallery.querySelector<HTMLButtonElement>('[data-toggle-view]')?.addEventListener('click',event=>{
+      const index=gallery.dataset.view!=='index';gallery.dataset.view=index?'index':'edit';
+      (event.currentTarget as HTMLButtonElement).setAttribute('aria-pressed',String(index));
+    });
+  }
+</script>

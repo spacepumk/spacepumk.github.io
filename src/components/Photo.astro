@@ -1,0 +1,13 @@
+---
+import type photos from '../data/photos.json';
+interface Props { photo: (typeof photos)[number]; selected?: boolean; }
+const {photo:p,selected=true}=Astro.props;
+const exportWidth=(size:number)=>Math.round(p.width*Math.min(1,size/Math.max(p.width,p.height)));
+---
+<figure class:list={['photo', { 'photo-landscape':p.width>p.height }]} data-selected={selected}>
+  <a class="photo-open" href={`/photos/${p.id}-2400.webp`} data-photo={p.id} data-artist={p.artist} data-city={p.city} data-alt={p.alt} aria-label={`View photograph: ${p.alt}`}>
+    <img src={`/photos/${p.id}-1200.webp`} srcset={`/photos/${p.id}-600.webp ${exportWidth(600)}w, /photos/${p.id}-1200.webp ${exportWidth(1200)}w, /photos/${p.id}-2400.webp ${exportWidth(2400)}w`} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 50vw" width={p.width} height={p.height} loading="lazy" decoding="async" alt={p.alt}/>
+    <span class="photo-expand" aria-hidden="true">View photograph +</span>
+  </a>
+  <figcaption><span>{p.artist}</span>{p.city && <span>{p.city}</span>}</figcaption>
+</figure>

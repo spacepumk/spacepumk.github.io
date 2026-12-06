@@ -1,62 +1,31 @@
-# Astro Starter Kit: Blog
+# Dilay Düzler / spacepumk
 
-```sh
-npm create astro@latest -- --template blog
-```
+An Astro music photography portfolio. The homepage mixes photographs across shows; the complete selection is at `/gallery/`. The old show posts remain at `/blog/` and existing post URLs still work. The former `/map/` route redirects to the photo index.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Develop and publish
 
-Features:
+Use Node 22, then `npm ci` and `npm run dev`. Run `npm run build` for the static production site. Pushing `main` publishes through the existing GitHub Pages workflow to https://spacepumk.github.io/.
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+## Change photographs and captions
 
-## 🚀 Project Structure
+- `src/data/photos.json`: artist, city, description, original filename and dimensions. Seven 5SOS images have an empty city because the supplied PDF does not identify their location; fill those in when known. No locations were guessed.
+- `src/components/PhotoGallery.astro`: the `edit` array controls the homepage selection and order. All 38 unique photographs from the supplied portfolio folder are in the full index. The nested folder only contains duplicate filenames and was not imported again.
+- `src/pages/index.astro`: the opening image and homepage text.
+- `src/pages/about.astro`: the About page text.
+- `src/layouts/Portfolio.astro`: navigation, email, social links, footer and metadata.
+- `public/photos/about.webp`: replace this file to change the portrait. The existing portrait has been retained.
+- `src/styles/portfolio.css`: the design and responsive layouts.
 
-Inside of your Astro project, you'll see the following folders and files:
+Photographs use 600, 1200 and 2400 px WebP exports. To regenerate from your originals, run `npm run photos -- /absolute/path/to/portfolio`. Originals are not modified. New photos also need an entry in `photos.json`; match its dimensions to the original image.
 
-```text
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
+Artist and city captions were matched against the supplied portfolio PDF. The Instagram handle follows the PDF: `@spacepumk.io`.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Old version and recovery
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+The repository branch `archive/pre-redesign-2026-12-06` preserves the previous published source at `b239ac78b8f027224844394fd755643c5322a129`. The original local folder was left untouched. A separate `portfolio-original-2026-12-06.tar.gz` backup preserves its source, public assets and existing build, including local differences from the published version. Dependencies and Git internals are omitted from that portable backup; `npm ci` restores dependencies.
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+## Verification
 
-Any static assets, like images, can be placed in the `public/` directory.
+Production build, desktop/mobile layout checks, photo selection/index controls, keyboard viewer navigation, Escape dismissal, focus return, and all image asset references were checked during the redesign. The site publishes static HTML/CSS/JS: there is no server-side application or image upload endpoint.
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+The inherited Astro 5 dependency tree reports npm audit advisories. A major-version framework upgrade is separate maintenance; do not expose the development server publicly.
