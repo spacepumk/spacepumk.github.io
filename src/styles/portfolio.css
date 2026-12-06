@@ -112,3 +112,5 @@
 .map-canvas .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.8) contrast(.85)}
 
 .hero-note{display:flex;justify-content:flex-end;gap:0}
+
+.gallery-count{font-size:14px}.gallery-count span{color:var(--muted);font-size:12px;margin-left:8px}
