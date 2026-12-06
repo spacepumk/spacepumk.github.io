@@ -17,7 +17,7 @@ const mapped=photos.filter(photo=>places.some(place=>place.city===photo.city));
     </div>
   </div>
   <p class="map-load-note" data-map-error hidden>Map tiles could not load. You can still browse every city using the buttons.</p>
-  <div class="map-result-heading"><h3 data-map-title>Paris</h3><p data-map-status aria-live="polite">17 photographs</p></div>
+  <div class="map-result-heading"><h3 data-map-title>Paris</h3><p data-map-status aria-live="polite">{mapped.filter(photo=>photo.city==='Paris').length} photographs</p></div>
   <div class="map-results" data-photo-scope>
     {places.map((place,index)=><div class="map-city-photos" data-city-panel={place.city} hidden={index!==0}>{mapped.filter(photo=>photo.city===place.city).map(photo=><Photo photo={photo}/>)}</div>)}
   </div>

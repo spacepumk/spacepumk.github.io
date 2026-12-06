@@ -11,7 +11,7 @@ Use Node 22, then `npm ci` and `npm run dev`. Run `npm run build` for the static
 - `src/data/photos.json`: artist, city, description, original filename and dimensions. Seven 5SOS images have an empty city because the supplied PDF does not identify their location; fill those in when known. No locations were guessed.
 - `src/data/places.json`: editable city coordinates for the map. Assign a photo’s `city` in `photos.json` to the exact city name here to connect it. Seven unlocated photos remain in the main gallery and are not mapped.
 - `src/scripts/gallery-layout.ts`: equal-height gallery rows; default desktop photographs never exceed 320 px high and retain their original framing.
-- `src/components/PhotoGallery.astro`: the `edit` array controls the homepage selection and order. All 38 unique photographs from the supplied portfolio folder are in the full index. The nested folder only contains duplicate filenames and was not imported again.
+- `src/components/PhotoGallery.astro`: the `edit` array controls the homepage selection and order. The full index contains 36 photographs; the two removed Gros Boris photographs are excluded from both the gallery and map. The nested folder only contains duplicate filenames and was not imported again.
 - `src/pages/index.astro`: the three opening portrait photographs and homepage text.
 - `src/pages/about.astro`: the About page text.
 - `src/layouts/Portfolio.astro`: navigation, email, social links, footer and metadata.

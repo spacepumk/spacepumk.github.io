@@ -110,3 +110,5 @@
 
 .photo-grid .photo figcaption span:last-child:not(:first-child){text-align:left}
 .map-canvas .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.8) contrast(.85)}
+
+.hero-note{display:flex;justify-content:flex-end;gap:0}

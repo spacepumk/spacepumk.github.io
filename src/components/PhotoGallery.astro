@@ -3,7 +3,7 @@ import photos from '../data/photos.json';
 import Photo from './Photo.astro';
 const {all=false}=Astro.props;
 const Heading=all?'h1':'h2';
-const edit=['hence_paris_4','chin3-2','gros-3','5sos-14','5sos-10','chin3-4','5sos-20','hence_paris_2','5sos-13','chin1-1','9aout-13','5sos-9','chin3-5','gros-2','chin2-1','mcr3'];
+const edit=['hence_paris_4','chin3-2','gros-3','5sos-14','5sos-10','chin3-4','5sos-20','hence_paris_2','5sos-13','chin1-1','9aout-13','5sos-9','chin3-5','chin2-1','mcr3'];
 const ordered=[...edit.map(id=>photos.find(p=>p.id===id)!),...photos.filter(p=>!edit.includes(p.id))];
 ---
 <section class="work-section" id="work" data-gallery data-photo-scope data-selection={all?'all':'selected'} data-view={all?'index':'edit'}>

@@ -252,15 +252,6 @@
     "height": 3042
   },
   {
-    "id": "gros-2",
-    "source": "gros-2.jpg",
-    "artist": "Gros Boris",
-    "city": "Paris",
-    "alt": "Gros Boris gathered around the drums, in black and white",
-    "width": 4294,
-    "height": 2863
-  },
-  {
     "id": "gros-3",
     "source": "gros-3.jpg",
     "artist": "Gros Boris",
@@ -286,15 +277,6 @@
     "alt": "Gros Boris singer holding the microphone close",
     "width": 3438,
     "height": 2292
-  },
-  {
-    "id": "gros-6",
-    "source": "gros-6.jpg",
-    "artist": "Gros Boris",
-    "city": "Paris",
-    "alt": "Two Gros Boris guitarists playing face to face",
-    "width": 2363,
-    "height": 2363
   },
   {
     "id": "hence_paris_1",

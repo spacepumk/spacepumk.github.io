@@ -11,7 +11,7 @@ const hero=['5sos-9','hence_paris_1','chin3-2'].map(id=>photos.find(p=>p.id===id
     <div class="hero-overline"><p>Music photographer</p><p>Paris, France / On the road</p></div>
     <h1>DİLAY DÜZLER<span class="hero-star" aria-hidden="true">✳</span></h1>
     <div class="hero-triptych" data-photo-scope>{hero.map(photo=><Photo photo={photo} eager/>)}</div>
-    <div class="hero-note"><p>The lights, the noise,<br/>the in-between.</p><p>I go to shows anyway.<br/>Might as well document it.</p><a href="#work" class="text-link">Explore the photographs</a></div>
+    <div class="hero-note"><a href="#work" class="text-link">Explore the photographs</a></div>
   </section>
   <PhotoGallery/>
   <PhotoMap/>
