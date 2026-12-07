@@ -1,6 +1,6 @@
 # Dilay Düzler / spacepumk
 
-An Astro music photography portfolio. The homepage mixes photographs across shows; the complete selection is at `/gallery/`. The old show posts remain at `/blog/` and existing post URLs still work. The interactive photo map is at `/map/` and on the homepage. City buttons and map markers open the matching photographs.
+An Astro music photography portfolio. The homepage mixes photographs across shows; the complete selection is at `/gallery/`. The old show posts remain at `/blog/` and existing post URLs still work. The interactive photo map is at `/map/`. The map and About content have their own pages, linked from the navigation; the homepage focuses on photography. City buttons and map markers open the matching photographs.
 
 ## Develop and publish
 

@@ -7,7 +7,7 @@ const sequence=['hence_paris_4','chin3-2','gros-3','5sos-14','5sos-10','chin3-4'
 const ordered=[...sequence.map(id=>photos.find(p=>p.id===id)!),...photos.filter(p=>!sequence.includes(p.id))];
 ---
 <section class="work-section" id="work" data-gallery data-photo-scope data-view={standalone?'index':'rows'}>
-  <div class="section-heading"><Heading>Photographs<span class="red-period">.</span></Heading><p>Live music, up close.</p></div>
+  <div class="section-heading"><Heading>Photographs<span class="red-period">.</span></Heading></div>
   <div class="gallery-toolbar">
     <p class="gallery-count">All photographs <span>{photos.length}</span></p>
     <button type="button" class="view-toggle" data-toggle-view aria-pressed={standalone}><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M0 0h5v5H0zM9 0h5v5H9zM0 9h5v5H0zM9 9h5v5H9z"/></svg> Index view</button>

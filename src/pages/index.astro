@@ -2,18 +2,16 @@
 import Portfolio from '../layouts/Portfolio.astro';
 import PhotoGallery from '../components/PhotoGallery.astro';
 import Photo from '../components/Photo.astro';
-import PhotoMap from '../components/PhotoMap.astro';
+import Moon from '../components/Moon.astro';
 import photos from '../data/photos.json';
 const hero=['5sos-9','hence_paris_1','chin3-2'].map(id=>photos.find(p=>p.id===id)!);
 ---
 <Portfolio>
-  <h1 class="sr-only">Music photography by Dilay Düzler</h1>
   <section class="hero" id="top">
-    <div class="hero-overline"><p>Music photographer</p><p>Paris, France / On the road</p></div>
+    <div class="hero-overline"><p>Music photographer</p><p>Paris, Istanbul / On the road</p></div>
+    <h1>spacepumk<span class="hero-moon" aria-hidden="true"><Moon/></span></h1>
     <div class="hero-triptych" data-photo-scope>{hero.map(photo=><Photo photo={photo} eager/>)}</div>
     <div class="hero-note"><a href="#work" class="text-link">Explore the photographs</a></div>
   </section>
   <PhotoGallery/>
-  <PhotoMap/>
-  <section class="about-teaser" aria-labelledby="about-title"><a class="about-portrait" href="/about/" aria-label="About Dilay"><img src="/photos/about.webp" width="750" height="1000" loading="lazy" alt="Dilay Düzler"/></a><div><p class="eyebrow">Behind the camera</p><h2 id="about-title">HEY, I’M DI<span class="red-period">.</span></h2><p>A Paris-based photographer with a soft spot for loud rooms. I shoot shows wherever I go, from the front row to the back of the crowd.</p><a class="text-link" href="/about/">A little more about me</a></div></section>
 </Portfolio>

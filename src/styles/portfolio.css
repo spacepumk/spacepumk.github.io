@@ -119,3 +119,11 @@
 @media(max-width:600px){.wordmark-mark .moon-symbol{width:21px;height:21px}}
 
 .hero-overline{margin-bottom:24px}
+
+/* Homepage: large wordmark and a full-width three-photo opening. */
+.hero{max-width:1600px}
+.hero h1{font-size:clamp(90px,17vw,230px);line-height:.95;margin:10px 0 36px;letter-spacing:-.025em}
+.hero-overline{margin-bottom:0}
+.hero-triptych{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.work-section{padding-bottom:75px}
+@media(max-width:600px){.hero h1{font-size:18vw;margin:18px 0 25px}.hero-triptych{gap:8px}.work-section{padding-bottom:50px}}

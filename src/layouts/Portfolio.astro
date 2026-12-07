@@ -3,7 +3,7 @@ import '../styles/portfolio.css';
 import Viewer from '../components/Viewer.astro';
 import Moon from '../components/Moon.astro';
 interface Props { title?: string; description?: string; }
-const {title='Dilay Düzler — Music photographer', description='Live music photography by Dilay Düzler. Based in Paris, wherever the show is. Selected photographs of 5 Seconds of Summer, Glazyhaze, h3nce and more.'}=Astro.props;
+const {title='spacepumk — Music photography', description='Live music photography by Dilay Düzler. Based in Paris, wherever the show is. Selected photographs of 5 Seconds of Summer, Glazyhaze, h3nce and more.'}=Astro.props;
 const canonical=new URL(Astro.url.pathname,Astro.site);
 ---
 <!doctype html>
@@ -21,7 +21,7 @@ const canonical=new URL(Astro.url.pathname,Astro.site);
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="/" aria-label="Spacepumk, home">spacepumk<span class="wordmark-mark" aria-hidden="true"><Moon/></span></a>
+    <a class="wordmark" href="/" aria-label="Spacepumk, home"><span class="wordmark-mark" aria-hidden="true"><Moon/></span></a>
     <nav aria-label="Main navigation">
       <a href="/#work" aria-current={Astro.url.pathname==='/gallery/'?'page':undefined}>Photographs</a>
       <a href="/map/" aria-current={Astro.url.pathname==='/map/'?'page':undefined}>Map</a>
