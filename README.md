@@ -12,7 +12,7 @@ Use Node 22, then `npm ci` and `npm run dev`. Run `npm run build` for the static
 - `src/data/places.json`: editable city coordinates for the map. Assign a photo’s `city` in `photos.json` to the exact city name here to connect it. All photographs are connected to their city on the map.
 - `src/scripts/gallery-layout.ts`: equal-height gallery rows; default desktop photographs never exceed 320 px high and retain their original framing.
 - `src/components/PhotoGallery.astro`: the `sequence` array controls which photographs appear first; every remaining photograph follows. All photographs are shown by default on both the homepage and gallery page. The full index contains 36 photographs; the two removed Gros Boris photographs are excluded from both the gallery and map. The nested folder only contains duplicate filenames and was not imported again.
-- `src/pages/index.astro`: the three opening photographs in equal 16:9 frames and homepage text.
+- `src/pages/index.astro`: the three opening photographs in equal 4:3 frames spanning the full viewport width and homepage text.
 - `src/pages/about.astro`: the About page text.
 - `src/layouts/Portfolio.astro`: navigation, email, social links, footer and metadata.
 - `public/photos/about-jpn.webp`: the current About portrait. The previous portrait is retained in `public/photos/about.webp`.

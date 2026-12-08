@@ -20,7 +20,7 @@
 .hero h1{font-size:clamp(64px,13.5vw,165px);margin-bottom:25px}
 .hero-triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1050px;margin-inline:auto}
 .hero-triptych .photo:nth-child(n){grid-column:auto;margin:0;min-width:0}
-.hero-triptych .photo-open{aspect-ratio:16/9}
+.hero-triptych .photo-open{aspect-ratio:4/3}
 .hero-triptych .photo img{width:100%;height:100%;object-fit:cover}
 .hero-triptych .photo figcaption{font-size:12px}
 .hero-note{padding-bottom:28px}
@@ -122,10 +122,12 @@
 .hero-overline{margin-bottom:24px}
 
 /* Homepage: large wordmark and a full-width three-photo opening. */
-.hero{max-width:1600px}
-.hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(72px,17vw,260px);line-height:1.05;margin:24px 0 36px;letter-spacing:-.025em;justify-content:flex-start;gap:.2em}
+.hero{max-width:none;padding-inline:0}
+.hero-overline,.hero h1,.hero-note{width:calc(100% - 2 * var(--gutter));max-width:1456px;margin-inline:auto}
+.hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(72px,17vw,260px);line-height:1.05;margin:24px auto 36px;letter-spacing:-.025em;justify-content:flex-start;gap:.2em}
 .hero-moon{flex-shrink:0;font-size:.5em}
 .hero-overline{margin-bottom:0}
-.hero-triptych{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hero-triptych{max-width:none;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hero-triptych .photo figcaption{padding-inline:16px}
 .work-section{padding-bottom:75px}
-@media(max-width:600px){.hero h1{font-size:16.5vw;margin:24px 0 25px}.hero-triptych{gap:8px}.work-section{padding-bottom:50px}}
+@media(max-width:600px){.hero h1{font-size:16.5vw;margin:24px auto 25px}.hero-triptych{gap:4px}.hero-triptych .photo figcaption{padding-inline:8px}.work-section{padding-bottom:50px}}

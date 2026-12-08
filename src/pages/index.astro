@@ -10,7 +10,7 @@ const hero=['chin3-1','gros-3','5sos-13'].map(id=>photos.find(p=>p.id===id)!);
   <section class="hero" id="top">
     <div class="hero-overline"><p>Music photographer</p><p>Paris, Istanbul / On the road</p></div>
     <h1>spacepumk<span class="hero-moon" aria-hidden="true"><Moon/></span></h1>
-    <div class="hero-triptych" data-photo-scope>{hero.map(photo=><Photo photo={photo} eager/>)}</div>
+    <div class="hero-triptych" data-photo-scope>{hero.map(photo=><Photo photo={photo} eager sizes="33.33vw"/>)}</div>
     <div class="hero-note"><a href="#work" class="text-link">Explore the photographs</a></div>
   </section>
   <PhotoGallery/>
