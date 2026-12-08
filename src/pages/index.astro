@@ -2,13 +2,14 @@
 import Portfolio from '../layouts/Portfolio.astro';
 import PhotoGallery from '../components/PhotoGallery.astro';
 import Photo from '../components/Photo.astro';
+import Moon from '../components/Moon.astro';
 import photos from '../data/photos.json';
-const hero=['5sos-9','hence_paris_1','chin3-2'].map(id=>photos.find(p=>p.id===id)!);
+const hero=['chin3-1','gros-3','5sos-13'].map(id=>photos.find(p=>p.id===id)!);
 ---
 <Portfolio>
   <section class="hero" id="top">
     <div class="hero-overline"><p>Music photographer</p><p>Paris, Istanbul / On the road</p></div>
-    <h1>spacepumk</h1>
+    <h1>spacepumk<span class="hero-moon" aria-hidden="true"><Moon/></span></h1>
     <div class="hero-triptych" data-photo-scope>{hero.map(photo=><Photo photo={photo} eager/>)}</div>
     <div class="hero-note"><a href="#work" class="text-link">Explore the photographs</a></div>
   </section>

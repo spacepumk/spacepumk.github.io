@@ -15,7 +15,7 @@ const canonical=new URL(Astro.url.pathname,Astro.site);
   <meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
   <meta property="og:image" content={new URL('/photos/5sos-9-2400.webp',Astro.site)}/><meta property="og:image:alt" content="Live music photography by Dilay Düzler."/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <link rel="preload" href="/fonts/barlow-condensed-bold.ttf" as="font" type="font/ttf" crossorigin/>
+  <link rel="preload" href={Astro.url.pathname==='/'?'/fonts/anton-regular.ttf':'/fonts/barlow-condensed-bold.ttf'} as="font" type="font/ttf" crossorigin/>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

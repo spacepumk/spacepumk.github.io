@@ -8,14 +8,14 @@ Use Node 22, then `npm ci` and `npm run dev`. Run `npm run build` for the static
 
 ## Change photographs and captions
 
-- `src/data/photos.json`: artist, city, description, original filename and dimensions. Seven 5SOS images have an empty city because the supplied PDF does not identify their location; fill those in when known. No locations were guessed.
-- `src/data/places.json`: editable city coordinates for the map. Assign a photo’s `city` in `photos.json` to the exact city name here to connect it. Seven unlocated photos remain in the main gallery and are not mapped.
+- `src/data/photos.json`: artist, city, description, original filename and dimensions. All 36 photographs have locations; the seven previously unlocated 5SOS photographs were confirmed by Dilay on December 8, 2026.
+- `src/data/places.json`: editable city coordinates for the map. Assign a photo’s `city` in `photos.json` to the exact city name here to connect it. All photographs are connected to their city on the map.
 - `src/scripts/gallery-layout.ts`: equal-height gallery rows; default desktop photographs never exceed 320 px high and retain their original framing.
 - `src/components/PhotoGallery.astro`: the `sequence` array controls which photographs appear first; every remaining photograph follows. All photographs are shown by default on both the homepage and gallery page. The full index contains 36 photographs; the two removed Gros Boris photographs are excluded from both the gallery and map. The nested folder only contains duplicate filenames and was not imported again.
-- `src/pages/index.astro`: the three opening portrait photographs and homepage text.
+- `src/pages/index.astro`: the three opening photographs in equal 16:9 frames and homepage text.
 - `src/pages/about.astro`: the About page text.
 - `src/layouts/Portfolio.astro`: navigation, email, social links, footer and metadata.
-- `public/photos/about.webp`: replace this file to change the portrait. The existing portrait has been retained.
+- `public/photos/about-jpn.webp`: the current About portrait. The previous portrait is retained in `public/photos/about.webp`.
 - `src/styles/portfolio.css`: the design and responsive layouts.
 
 Photographs use 600, 1200 and 2400 px WebP exports. To regenerate from your originals, run `npm run photos -- /absolute/path/to/portfolio`. Originals are not modified. New photos also need an entry in `photos.json`; match its dimensions to the original image.
